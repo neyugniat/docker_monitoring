@@ -1,0 +1,7 @@
+---
+- name: Monitoring
+  hosts: all
+  become: true
+  roles:
+    - { role: docker,                   tags: docker }
+    - { role: monitoring_stack,         tags: monitoring_stack }

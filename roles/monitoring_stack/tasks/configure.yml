@@ -1,0 +1,21 @@
+---
+- name: Ensure monitoring root directory exists
+  file:
+    path: "{{ monitoring_root }}"
+    state: directory
+    mode: "0755"
+
+- name: Template prometheus.yml
+  template:
+    src: prometheus.yml.j2
+    dest: "{{ monitoring_root }}/prometheus.yml"
+
+- name: Template docker-compose.yml
+  template:
+    src: docker-compose.yml.j2
+    dest: "{{ monitoring_root }}/docker-compose.yml"
+
+- name: Deploy monitoring stack
+  community.docker.docker_compose_v2:
+    project_src: "{{ monitoring_root }}"
+    state: present
